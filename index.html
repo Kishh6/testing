@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--<link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">-->
+    <link rel="stylesheet" href="css/style.css">
+    <title>Smart Dental</title>
+</head>
+<body>
+    <div class="container" id="signup">
+        <!-- Welcome Screen: Choose User or Admin Login -->
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcome">
+            <h2>Welcome to Smart Dental</h2>
+            <p>Please choose your login type</p>
+            <button class="select-btn" id="user-btn">User Login</button>
+            <button class="select-btn" id="admin-btn">Admin Login</button>
+        </div>
+
+        <!-- Admin Login -->
+        <div class="login-form" id="admin-login">
+            <h1 class="form-title">Admin Login</h1>
+            <div class="user-icon">
+                <img src="user-icon.png" alt="User Icon">
+            </div>
+            <form action="admin_login.php" method="post">
+                <div class="input-group">
+                    <input type="text" name="adminEmail" placeholder="Admin Email" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <a href="forgot_password.php">Forgot Password?</a>
+                <input type="submit" name="admin_login" value="Login" class="btn">
+                <button type="button" class="back-btn">Go Back</button>
+            </form>
+        </div>
+
+        <!-- User Login -->
+        <div class="login-form" id="user-login">
+            <h1 class="form-title">User Login</h1>
+            <div class="user-icon">
+                <img src="user-icon.png" alt="User Icon">
+            </div>
+            <form action="login.php" method="post">
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <a href="forgot_password.php">Forgot Password?</a>
+                <p class="switch">
+                    Don't have an account?
+                    <span id="go-register">Register</span>
+                </p>
+                <input type="submit" name="login" value="Login" class="btn">
+                <button type="button" class="back-btn">Go Back</button>
+            </form>
+        </div>
+
+        <!-- User Registration -->
+        <div class="login-form" id="user-register">
+            <h1>User Registration</h1>
+            <form action="register.php" method="POST">
+            <input type="text" name="fullName" placeholder="Full Name" required>
+            <input type="text" name="ic_number" placeholder="IC Number" required>
+            <input type="text" name="phone_number" placeholder="Phone Number" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="date" name="dateofBirth" required>
+            <select name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+            <input type="password" name="password" placeholder="Password" required>
+            <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+            <input type="submit" name="register" value="Register" class="btn">
+            <p class="switch">
+                Already have an account?
+                <span id="back-to-login">Login</span>
+            </p>
+        </form>
+        </div>
+
+
+
+    <script>
+    const welcome = document.getElementById("welcome");
+    const adminLogin = document.getElementById("admin-login");
+    const userLogin = document.getElementById("user-login");
+    const userRegister = document.getElementById("user-register");
+
+    document.getElementById("admin-btn").onclick = () => {
+        welcome.style.display = "none";
+        adminLogin.style.display = "block";
+    };
+
+    document.getElementById("user-btn").onclick = () => {
+        welcome.style.display = "none";
+        userLogin.style.display = "block";
+    };
+
+    document.getElementById("go-register").onclick = () => {
+    userLogin.style.display = "none";
+    userRegister.style.display = "block";
+    };
+
+    document.getElementById("back-to-login").onclick = () => {
+    userRegister.style.display = "none";
+    userLogin.style.display = "block";
+    };
+
+    document.querySelectorAll(".back-btn").forEach(btn => {
+        btn.onclick = () => {
+            adminLogin.style.display = "none";
+            userLogin.style.display = "none";
+            welcome.style.display = "block";
+        };
+    });
+    </script>
+
+</body>
+</html>

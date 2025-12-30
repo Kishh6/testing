@@ -1,0 +1,93 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'poppins', sans-serif;
+}
+.login-form {
+    display: none;
+}
+.welcome-screen {
+    text-align: center;
+}
+body {
+    background-color: #f7f7f7;
+    background: linear-gradient(to right, #e2e2e2, #c9d6ff);
+}
+.container {
+    background: #fff;
+    width: 450px;
+    padding: 1.5rem;
+    margin: 50px auto;
+    border-radius: 10px;
+    box-shadow: 0 20px 35px rgba(0,0,1,0.9);
+}
+
+.user-icon {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.user-icon img {
+    width: 40px; /* Adjust width to fit your design */
+    height: 40px; /* Adjust height to fit your design */
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+form {
+    margin: 0 2rem;
+}
+.from-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 1.3rem;
+    margin-bottom: 0.4rem;
+}
+form {
+    margin: 0 2rem;
+}
+.form-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 1.3rem;
+    margin-bottom: 0.4rem;
+}
+
+.switch {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+.switch span {
+    color: #4a63f3;
+    cursor: pointer;
+    font-weight: bold;
+}
+.switch span:hover {
+    text-decoration: underline;
+}
+
+/* button for navigation admin dashboard*/
+.nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.nav button {
+    padding: 10px 16px;
+    background: #4a63f3;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.nav button:hover {
+    background: #3648c9;
+}
+
